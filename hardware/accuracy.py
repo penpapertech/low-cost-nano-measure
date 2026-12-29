@@ -35,3 +35,13 @@ for n in (1, 10, 100, 1000):
     noise = rng.normal(0, .05, N)            # after averaging on the scope; plus reading the zero equally well
     p = lambda x: f"{np.percentile(abs(x), 95) / n * 100:6.1f} %"                            # noqa: E731
     print(f"{n:5}   {p(n * (e - 1) + zero + noise)}      {p(n * (e - 1) + noise * 1.4)}          {p(n * drift + noise * 1.4)}")
+
+print("\nscale error with better resistors, 95 of 100 boards (R1 stays 1 %)")
+print("                                  mA        uA        nA")
+def scale(chain, amp):                                                                       # tolerance of R2 and R3, and of R5 to R8
+    t = lambda tol: 1 + u(tol) + u((100 if tol > .005 else 50) * 1e-6) * dT                  # noqa: E731
+    g = (1 + 18e3 * t(amp) / (2e3 * t(amp))) * (1 + 180e3 * t(amp) / (20e3 * t(amp)))
+    a, b = 10 * t(chain), 1e4 * t(chain)
+    return [np.percentile(abs(100 * (r * g * k * scope - 1)), 95) for r, k in ((r1, 1), (r1 + a, 1e-3), ((r1 + a + b) / (1 + leak), 1e-6))]
+for text, tol in (("all 1 %", (.01, .01)), ("R5 to R8 0.1 %", (.01, .001)), ("R2, R3, R5 to R8 0.1 %", (.001, .001))):
+    print(f"  {text:26}" + "".join(f"  +-{x:.1f} % " for x in scale(*tol)))

@@ -4,7 +4,7 @@
 	(generator_version "9.0")
 	(uuid "09053b78-d1c4-5dfa-8636-1dcedcf48305")
 	(paper "A4")
-	(title_block (title "Scope current adapter 1 mV = 1 nA / 1 uA / 1 mA") (rev "A"))
+	(title_block (title "Scope current adapter 1 mV = 1 nA / 1 uA / 1 mA") (rev "D"))
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x02"
 			(pin_names (offset 1.016) (hide yes))

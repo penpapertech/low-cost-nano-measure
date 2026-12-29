@@ -10,3 +10,9 @@ units      as built   zero subtracted   and scaled with one known current (refer
    10     29.9 %         2.7 %             1.5 %
   100      3.8 %         2.3 %             0.5 %
  1000      2.3 %         2.3 %             0.5 %
+
+scale error with better resistors, 95 of 100 boards (R1 stays 1 %)
+                                  mA        uA        nA
+  all 1 %                     +-2.3 %   +-2.3 %   +-2.6 % 
+  R5 to R8 0.1 %              +-1.0 %   +-1.0 %   +-1.6 % 
+  R2, R3, R5 to R8 0.1 %      +-1.0 %   +-0.2 %   +-1.1 % 

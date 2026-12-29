@@ -17,7 +17,7 @@ from dataclasses import replace
 from pcbdesigner import Design, make_footprint, sim
 
 W, H = 62, 29
-d = Design("scope_amp", size=(W, H), corner_radius=2, title="Scope current adapter 1 mV = 1 nA / 1 uA / 1 mA", revision="A")
+d = Design("scope_amp", size=(W, H), corner_radius=2, title="Scope current adapter 1 mV = 1 nA / 1 uA / 1 mA", revision="D")
 R = "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 C = "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
 C8, SMA = "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder", "Diode_SMD:D_SMA"
@@ -31,9 +31,10 @@ SS12 = make_footprint("SS-12D07", [pin(1, -2), pin(2, 0), pin(3, 2), tab(4, -4.1
 # origin in the middle of the 24.5 x 22.1 mm outline, which is 1.2 mm beside the middle of the cell
 HOLDER = make_footprint("BS-02-A1AJ010", [{"number": 1, "x": 10.9, "y": 0, "w": 2.4, "drill": 1.2}, {"number": 2, "x": -9.1, "y": 0, "w": 2.4, "drill": 1.2}],
                         body=(24.5, 22.1), height=8.6)
-# 1206 with split pads: the solder of each end joins the wide current pad and the small sense pad, so no copper track is inside the measurement
-SHUNT = make_footprint("R_1206_4pad", [{"number": n, "x": x, "y": y, "w": 1.3, "h": h} for n, x, y, h in
-                                       ((1, -1.5, -0.45, 1.1), (2, -1.5, 0.625, 0.65), (3, 1.5, 0.625, 0.65), (4, 1.5, -0.45, 1.1))], body=(3.2, 1.6), height=0.7, pin1=False)
+# 1206 with split pads, as KiCad's R_Shunt_Ohmite_LVK12: 1 and 4 carry the current, 2 and 3 measure. A four-terminal shunt (two contacts at each end)
+# keeps its solder joints out of the measurement; an ordinary 1206 joins each pair with its solder, so no copper track is inside the measurement
+SHUNT = make_footprint("R_1206_4pad", [{"number": n, "x": x, "y": y, "w": 1.75, "h": 1.1} for n, x, y in
+                                       ((1, -1.375, -0.7), (2, -1.375, 0.7), (3, 1.375, 0.7), (4, 1.375, -0.7))], body=(3.2, 1.6), height=0.7, pin1=False)
 
 # ------------------------------------------------------------ helpers
 LCSC = {"10k": "C25804", "10": "C2906983", "1k": "C21190", "18k": "C25810", "2k": "C22975", "180k": "C22827", "20k": "C4184", "100": "C22775",
@@ -128,8 +129,8 @@ for q in r1.footprint.pads:
 for t, at, s in (("IN+", (5.6, 4.0), 1.0), ("IN-", (5.6, 17.0), 1.0), ("mA", (13.4, 27.9), 0.9), ("uA", (16.4, 27.9), 0.9), ("nA", (19.4, 27.9), 0.9),
                  ("OFF", (28.0, 27.9), 0.9), ("ON", (32.0, 27.9), 0.9), ("OUT", (25.6, 0.75), 0.8), ("COM", (28.9, 0.75), 0.8), ("BAT", (34.4, 3.6), 0.8), ("CR2032, + SIDE UP", (48.6, 27.4), 1.0)):
     d.text(t, at, s)
-d.text("1 mV = 1 nA / 1 uA / 1 mA", (31, 10.0), 1.4, 0, "bottom"); d.text("max 0.3 A, peaks to 1 A. NO MAINS", (31, 13.0), 1.0, 0, "bottom")
-d.text("SCOPE GROUND = IN-", (31, 19.5), 1.0, 0, "bottom"); d.text("SCOPE AMP A", (31, 22.0), 1.0, 0, "bottom")
+d.text("1 mV = 1 nA / 1 uA / 1 mA", (31, 10.0), 1.4, 0, "bottom"); d.text("max 0.3 A, peaks to 1 A. NO MAINS", (31, 12.2), 1.0, 0, "bottom")
+d.text("SCOPE GROUND = IN-", (31, 19.5), 1.0, 0, "bottom"); d.text("SCOPE AMP D", (31, 22.0), 1.0, 0, "bottom")
 
 # ------------------------------------------------------------ for the bench. Black probe on the cell's minus (BT1 pin 2) for these
 on = "cell in, switch ON, nothing at the input"
@@ -139,6 +140,7 @@ for n, who in (("AMP_IN", d.parts["R4"][2]), ("FB1", d.parts["R5"][2]), ("FB2", 
                ("SH_NA", d.parts["R3"][2]), ("SH_UA", d.parts["R2"][2]), ("TAP_MA", r1[2]), ("IN_N", r1[4])):
     d.expect(n, "same as COM within 5 mV" if n in ("X100", "OUT") else "same as COM within 1 mV", volts=(1.0, 1.65), when=on, driver=who)
 d.expect("BAT_N", "the cell's minus, reference of these measurements", volts=(0, 0), when=on)
+d.assembly_note("two or four contacts, both fit, either way round. With four contacts no solder may join the two pads of one end", r1)
 d.assembly_note("clip the scope's ground to COM", j2)
 d.assembly_note("only a pad, nothing to solder: touch it with the probe tip to check the cell", tp)
 d.assembly_note("leave empty; 100 pF C0G here lowers the bandwidth to about 9 kHz and the noise to a third", d.parts["C5"])
