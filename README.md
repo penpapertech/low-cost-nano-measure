@@ -10,6 +10,10 @@ Put the board in series with a circuit, choose a range with the slide switch, an
 > **State: revision A. Designed and simulated, not built yet.** All numbers here come from data sheets, calculation and simulation, none from a real
 > board. Build and check one before ordering for a class.
 
+## Why this exists
+Being able to see small currents is very useful in everyday electronics projects, not only in class, but the ready-made tools for it are expensive.
+This is an attempt to bring the price down to where a school can have one on every desk, and a hobbyist one in the drawer.
+
 ## Why it is useful in class
 An ordinary multimeter does poorly at the currents modern electronics runs on: a sleeping microcontroller takes a few microamps, a light sensor a few nanoamps.
 Many meters cannot show them, or take so much voltage for themselves that the circuit stops working. This board takes 10 mV at full reading in the two small ranges.
@@ -108,3 +112,6 @@ The board is a Python file, `hardware/scope_amp.py`, for `pcbd`, a circuit board
 After each change look at the top copper: nothing may cut the wide path from J1 through F1 and SW1 to R1 and back. The board tool does not check that.
 
 The idea goes back to Dave Jones' uCurrent.
+
+## Licence
+[MIT](LICENSE): use it, change it, build it and sell it, as long as the licence text stays with it. It comes without any warranty.
