@@ -1,0 +1,72 @@
+range  battery  current   output      error   voltage lost in the meter
+mA       3.0 V      0 mA     -0.00 mV               -0.000 mV
+mA       3.0 V      1 mA      1.00 mV   -0.36 %      0.135 mV
+mA       3.0 V    100 mA     99.90 mV   -0.10 %     13.500 mV
+mA       3.0 V    300 mA    299.69 mV   -0.10 %     40.500 mV
+mA       3.0 V   1000 mA    998.98 mV   -0.10 %    135.000 mV
+mA       3.0 V  -1000 mA   -998.98 mV   -0.10 %   -135.000 mV
+uA       3.0 V      0 uA     -0.00 mV               -0.000 mV
+uA       3.0 V      1 uA      1.00 mV   -0.26 %      0.010 mV
+uA       3.0 V    100 uA    100.00 mV   -0.00 %      1.014 mV
+uA       3.0 V    300 uA    299.99 mV   -0.00 %      3.041 mV
+uA       3.0 V   1000 uA    999.98 mV   -0.00 %     10.135 mV
+uA       3.0 V  -1000 uA   -999.98 mV   -0.00 %    -10.135 mV
+nA       3.0 V      0 nA     -0.01 mV               -0.000 mV
+nA       3.0 V      1 nA      0.99 mV   -1.01 %      0.010 mV
+nA       3.0 V    100 nA     99.69 mV   -0.31 %      0.998 mV
+nA       3.0 V    300 nA    299.08 mV   -0.31 %      2.994 mV
+nA       3.0 V   1000 nA    996.94 mV   -0.31 %      9.980 mV
+nA       3.0 V  -1000 nA   -996.95 mV   -0.30 %     -9.980 mV
+mA       2.4 V      0 mA     -0.00 mV               -0.000 mV
+mA       2.4 V      1 mA      1.00 mV   -0.31 %      0.135 mV
+mA       2.4 V    100 mA     99.90 mV   -0.10 %     13.500 mV
+mA       2.4 V    300 mA    299.69 mV   -0.10 %     40.500 mV
+mA       2.4 V   1000 mA    998.98 mV   -0.10 %    135.000 mV
+mA       2.4 V  -1000 mA   -998.98 mV   -0.10 %   -135.000 mV
+uA       2.4 V      0 uA     -0.00 mV               -0.000 mV
+uA       2.4 V      1 uA      1.00 mV   -0.21 %      0.010 mV
+uA       2.4 V    100 uA    100.00 mV   -0.00 %      1.014 mV
+uA       2.4 V    300 uA    299.99 mV   -0.00 %      3.041 mV
+uA       2.4 V   1000 uA    999.97 mV   -0.00 %     10.135 mV
+uA       2.4 V  -1000 uA   -999.98 mV   -0.00 %    -10.135 mV
+nA       2.4 V      0 nA     -0.01 mV               -0.000 mV
+nA       2.4 V      1 nA      0.99 mV   -0.87 %      0.010 mV
+nA       2.4 V    100 nA     99.69 mV   -0.31 %      0.998 mV
+nA       2.4 V    300 nA    299.08 mV   -0.31 %      2.994 mV
+nA       2.4 V   1000 nA    996.93 mV   -0.31 %      9.980 mV
+nA       2.4 V  -1000 nA   -996.95 mV   -0.31 %     -9.980 mV
+mA       2.0 V      0 mA     -0.00 mV               -0.000 mV
+mA       2.0 V      1 mA      1.00 mV   -0.27 %      0.135 mV
+mA       2.0 V    100 mA     99.90 mV   -0.10 %     13.500 mV
+mA       2.0 V    300 mA    299.69 mV   -0.10 %     40.500 mV
+mA       2.0 V   1000 mA    935.91 mV   -6.41 %    135.000 mV
+mA       2.0 V  -1000 mA   -935.40 mV   -6.46 %   -135.000 mV
+uA       2.0 V      0 uA     -0.00 mV               -0.000 mV
+uA       2.0 V      1 uA      1.00 mV   -0.18 %      0.010 mV
+uA       2.0 V    100 uA    100.00 mV   -0.00 %      1.014 mV
+uA       2.0 V    300 uA    299.99 mV   -0.00 %      3.041 mV
+uA       2.0 V   1000 uA    935.89 mV   -6.41 %     10.135 mV
+uA       2.0 V  -1000 uA   -935.38 mV   -6.46 %    -10.135 mV
+nA       2.0 V      0 nA     -0.00 mV               -0.000 mV
+nA       2.0 V      1 nA      0.99 mV   -0.77 %      0.010 mV
+nA       2.0 V    100 nA     99.69 mV   -0.31 %      0.998 mV
+nA       2.0 V    300 nA    299.09 mV   -0.30 %      2.994 mV
+nA       2.0 V   1000 nA    935.96 mV   -6.40 %      9.980 mV
+nA       2.0 V  -1000 nA   -935.45 mV   -6.46 %     -9.980 mV
+
+highest reading, mA range
+  battery 3.0 V: +1394 / -1393
+  battery 2.4 V: +1105 / -1104
+  battery 2.0 V: +912 / -911
+
+bandwidth, -3 dB
+  mA: 76 kHz, peak 0.00 dB, at 10 Hz 0.9990 mV per unit
+  uA: 76 kHz, peak 0.00 dB, at 10 Hz 1.0000 mV per unit
+  nA: 71 kHz, peak 0.00 dB, at 10 Hz 0.9970 mV per unit
+
+overload: 1 A in the wrong range or with the switch between two ranges
+  uA: 0.98 V lost, amplifier input at 2.72 V of 2.99 V
+  nA: 0.99 V lost, amplifier input at 2.73 V of 2.99 V
+  between: 0.99 V lost, amplifier input at 1.49 V of 2.99 V
+
+noise, calculated: 52 nV/rtHz at the input, about 1.7 units rms at 90 kHz, 0.21 rms at 1 kHz

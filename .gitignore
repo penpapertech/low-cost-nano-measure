@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+# 3D shapes from EasyEDA (hardware/get_models.sh fetches them), and files that contain them
+hardware/models/
+hardware/out/*/3d/
+hardware/out/*/preview.html
+# rebuilt by pcbd
+hardware/out/*/kicad/
+hardware/out/*/review/
+hardware/out/*/gerber/
+hardware/out/*/*.svg
+hardware/out/*/view-*.png
+hardware/out/*/report.json
+hardware/out/*/layout.json

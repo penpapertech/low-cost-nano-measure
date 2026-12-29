@@ -1,0 +1,12 @@
+gain error of a board        2 of 3 boards   95 of 100   worst case, everything at its limit
+  mA   middle -0.10 %      +-1.2 %         +-2.3 %      about +-5 %
+  uA   middle +0.00 %      +-1.2 %         +-2.3 %      about +-5 %
+  nA   middle -0.58 %      +-1.2 %         +-2.6 %      about +-6 %
+zero: 2 of 3 boards within 1.5 units, 95 of 100 within 3.0, limit 6
+
+error of one reading in the uA range (nA and mA alike), 95 of 100 boards
+units      as built   zero subtracted   and scaled with one known current (reference 0.5 %)
+    1    297.9 %        13.9 %            13.7 %
+   10     29.9 %         2.7 %             1.5 %
+  100      3.8 %         2.3 %             0.5 %
+ 1000      2.3 %         2.3 %             0.5 %
