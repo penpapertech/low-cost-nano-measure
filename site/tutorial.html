@@ -95,10 +95,12 @@ footer{background:var(--board);color:#fff}
 <p>One resistor cannot do it all: a busy radio takes a hundred thousand times more current than a sleeping sensor. So the board has <b>three</b>, joined in a chain. The switch decides <b>where the current enters</b>, and so how much of the chain it has to pass.</p>
 <p>Look at the numbers: each range is a thousand times smaller, and its resistor a thousand times bigger. The voltage comes out <b>the same</b>: 10 microvolts for every unit.</p>
 <h3>The clever bit</h3>
-<p>The amplifier always looks at the very top. Resistors above the entrance carry no current, and by Ohm's law no current means no voltage. They just pass the news upwards. And the switch, whose contact is never perfect, sits outside the part that is measured. That is why a cheap switch is good enough.</p>
+<p>The amplifier always looks at the very top. <b>It only feels the voltage. Almost no current flows into it, in any range.</b> The current's only way out is IN−.</p>
+<p>Think of a thin glass tube standing on a water pipe. The water in it rises and shows the pressure, but nothing flows through the tube. Resistors above the entrance are like that tube: they carry no current, and by Ohm's law no current means no voltage is lost in them. The amplifier sees exactly the voltage at the entrance.</p>
+<p>And the switch, whose contact is never perfect, sits outside the part that is measured. That is why a cheap switch is good enough.</p>
 </div><div class="panel">
 <div class="row" role="group" aria-label="Range"><button data-k="0">mA</button><button data-k="1">µA</button><button data-k="2" aria-pressed="true">nA</button></div>
-<svg id="cs" viewBox="0 0 520 400" role="img" aria-label="A chain of three resistors. The switch lets current enter at one of three places; an amplifier reads the voltage at the top.">
+<svg id="cs" viewBox="0 0 520 400" role="img" aria-label="A chain of three resistors. The switch lets current enter at one of three places; an amplifier reads the voltage at the top, and almost no current flows into it in any range.">
 <g id="cr"></g><path id="cw" class="w" stroke-width="5"/><g id="cd"></g></svg>
 <label for="ci">Current <output id="cio"></output></label><input id="ci" type="range" min="0" max="1000" step="10" value="300">
 <p class="big" id="ct" style="margin-top:8px"></p></div></div></section>
@@ -249,7 +251,7 @@ const cf=flow($('cd'),13);
 const chain=()=>{const n=+$('ci').value;$('cio').textContent=n+' '+U[k];
   const d=`M20 180H110L250 ${N[k]}`+[2,1,0].filter(i=>i<=k).map(i=>zig(250,N[i],i?110:80).replace(/^M\S+ [\d.]+/,'')).join('')+'V385H20';$('cw').setAttribute('d',d);$('cw').style.stroke='var(--cur)';cf.path(d);
   $('cr').innerHTML=[0,1,2].map(i=>{const on=i<=k,y=N[i];return`<path class="w" d="${zig(250,y,i?110:80)}" style="opacity:${on?0:.45}"/><text x="278" y="${y+(i?62:48)}" style="opacity:${on?1:.6}">${Rn[i]}</text><circle cx="250" cy="${y}" r="8" fill="currentColor"/><text x="266" y="${y+6}" style="fill:var(--mute)">${U[i]}</text>`}).join('')
-   +`<text x="16" y="164">IN+</text><text x="16" y="372">IN−</text><circle cx="110" cy="180" r="8" fill="currentColor"/><path d="M250 70V32H400" fill="none" stroke="var(--volt)" stroke-width="4" stroke-dasharray="7 6"/><path d="M400 4V60L460 32Z" fill="var(--volt)"/><text x="390" y="88" style="fill:var(--volt)">amplifier</text>`
+   +`<text x="16" y="164">IN+</text><text x="16" y="372">IN−</text><circle cx="110" cy="180" r="8" fill="currentColor"/><path d="M250 70V32H400" fill="none" stroke="var(--volt)" stroke-width="4" stroke-dasharray="7 6"/><path d="M400 4V60L460 32Z" fill="var(--volt)"/><text x="390" y="88" style="fill:var(--volt)">amplifier</text><text x="234" y="30" text-anchor="end" style="fill:var(--volt)">voltage only,</text><text x="234" y="54" text-anchor="end" style="fill:var(--volt)">almost no current</text>`
    +(k<2?`<text x="390" y="${k?130:190}" class="q">no current</text><text x="390" y="${k?154:214}">up here</text>`:'');
   $('ct').innerHTML=`${n} ${U[k]} × ${Rn[k]} = <span style="color:var(--volt)">${si(n*1e-5,'V')}</span>`};
 all('[data-k]').forEach(b=>b.onclick=()=>{k=+b.dataset.k;press(all('[data-k]'),b);chain()});$('ci').oninput=chain;chain();
