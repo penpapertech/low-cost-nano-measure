@@ -100,12 +100,29 @@ Everything is 0603 or larger and can be soldered with an iron, though 0603 parts
 and leave the switches, terminal, header and battery holder to the students.
 
 - **Board:** order [scope_amp-gerber.zip](hardware/out/scope_amp/scope_amp-gerber.zip), 2 layers, 1.6 mm
-- **Parts:** [bom.csv](hardware/out/scope_amp/bom.csv), with LCSC order numbers; every part was in stock there in December 2026. C5 stays empty
+- **Parts:** [bom.csv](hardware/out/scope_amp/bom.csv), with LCSC order numbers; every part was in stock there in December 2026. C5 stays empty, [here is why](#why-is-c5-empty)
 - **1 % or 0.1 % resistors:** your choice, see [below](#1--or-01--resistors)
 - **Soldering and checking guides:** [assembly guide](https://penpapertech.github.io/low-cost-nano-measure/assembly.html), click a part to see where it goes, and [checking guide](https://penpapertech.github.io/low-cost-nano-measure/checking.html), what to measure on a finished board
 - **R1:** the pads take an ordinary 1206 shunt or, better, one with four contacts (marked R010, two contacts at each end), which keeps the solder joints out of the measurement. With four contacts, no solder may join the two pads of one end
 - **First:** print the board at 1:1 and lay the real switches, battery holder and terminal on it
 - **Case, optional:** two 3D-printed parts and two screws, see the [case instructions](case/README.md). It covers the coin cell, so that opening it needs a screwdriver
+
+### Why is C5 empty?
+**C5 is an optional noise filter.** The board works fully without it. The empty pads cost nothing and let you add the filter later.
+
+C5 sits across R7, which sets the x10 gain of the second amplifier. A capacitor lets fast signals through more easily than slow ones, so with C5 fast changes bypass R7
+and are amplified less. Slow and steady currents still get the full x10. Calculated, not measured:
+
+| | C5 empty | C5 = 100 pF |
+|---|---|---|
+| Fastest signal it follows | about 70 kHz | about 9 kHz |
+| Noise on the scope | about 1.7 units rms | about a third of that |
+| Steady readings | same | same |
+| Good for | a microcontroller waking up, short pulses | small, slow currents: light sensors, sleep current |
+
+It is empty because a scope can average noise away afterwards, but nothing brings back speed that the board has filtered out. A multimeter averages by itself and gains little from C5.
+
+To try it, solder a 100 pF C0G capacitor, size 0603, onto the C5 pads: the same part as C4. Two boards side by side, one with C5 and one without, show a class the trade between speed and noise.
 
 ### 1 % or 0.1 % resistors?
 **1 % is fine for class use**, and it is what the parts list contains: a scope is often 1 to 3 % off itself. **0.1 % is more accurate**, and worth it if you read

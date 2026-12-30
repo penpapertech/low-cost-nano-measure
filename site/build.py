@@ -16,7 +16,7 @@ COPY = {board / "scope_amp-gerber.zip": "files/scope_amp-gerber.zip", board / "b
         root / "case/out/lid.stl": "files/case-lid.stl", root / "hardware/images/board.png": "images/board.png", root / "hardware/images/schematic.png": "images/schematic.png",
         root / "case/images/case.png": "images/case.png", root / "case/images/case_top.png": "images/case_top.png", root / "case/images/case_parts.png": "images/case_parts.png",
         here / "style.css": "style.css"}
-PAGES = {"#safety-for-the-teacher": "index.html#safety", "../README.md#safety-for-the-teacher": "index.html#safety", "#1--or-01--resistors": "#resistors", "#worksheets": "worksheets.html", "case/README.md": "case.html"}
+PAGES = {"#safety-for-the-teacher": "index.html#safety", "../README.md#safety-for-the-teacher": "index.html#safety", "#1--or-01--resistors": "#resistors", "#why-is-c5-empty": "#c5", "#worksheets": "worksheets.html", "case/README.md": "case.html"}
 md = MarkdownIt("commonmark", {"html": True}).enable("table")
 readme = (root / "README.md").read_text()
 
@@ -108,8 +108,8 @@ document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>{const m=b.da
 page("worksheets", "Worksheets: nine experiments with tiny currents", "Nine classroom experiments with very small currents, with expected results and a print version.", body)
 
 # ------------------------------------------------------------ build and case
-text = html(section("Building it")).replace("<h3>1 % or 0.1 % resistors?</h3>", '<h2 id="resistors">1 % or 0.1 % resistors?</h2>')
-assert 'id="resistors"' in text
+text = html(section("Building it")).replace("<h3>1 % or 0.1 % resistors?</h3>", '<h2 id="resistors">1 % or 0.1 % resistors?</h2>').replace("<h3>Why is C5 empty?</h3>", '<h2 id="c5">Why is C5 empty?</h2>')
+assert 'id="resistors"' in text and 'id="c5"' in text
 page("build", "Build a Low-Cost Nano Measure", "Board files, parts list and guides for building the board.", head("Build one", "Everything needed to order, solder and check a board.") +
      '<main><div class="in"><p><a class="go" href="files/scope_amp-gerber.zip">Board files (Gerber)</a><a class="go b" href="files/bom.csv">Parts list</a><a class="go b" href="assembly.html">Assembly guide</a>'
      f'<a class="go b" href="checking.html">Checking guide</a></p>\n{text}<h2>How it works</h2>{html(section("How it works"))}</div></main>')
