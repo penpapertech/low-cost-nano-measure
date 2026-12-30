@@ -67,7 +67,7 @@ each range. A good exercise in itself: let the class measure the same current wi
 ## Safety, for the teacher
 - **Never connect it to mains or to anything plugged into mains.** Use batteries.
 - **A mains-powered scope joins IN- to earth.** A circuit that is earthed elsewhere, for example through a computer's USB port, can be shorted that way. Run the tested circuit from batteries.
-- **Coin cells are dangerous if swallowed** and can cause severe burns within hours. The holder here is open and needs no tool. Count the cells, and do not use the board around small children.
+- **Coin cells are dangerous if swallowed** and can cause severe burns within hours. The holder here is open and needs no tool. The [printed case](case/README.md) covers it with a screwed lid, but it is not a tested child-proof part. Count the cells, and do not use the board around small children.
 - With too much current for the range, or the switch between two positions, the tested circuit loses up to about 1 V and may restart. The board is made to survive that.
 
 ## Experiments to start with
@@ -249,6 +249,8 @@ and leave the switches, terminal, header and battery holder to the students.
 - **Soldering and checking guides:** [assembly.html](hardware/out/scope_amp/assembly.html) and [checking.html](hardware/out/scope_amp/checking.html). Download them and open them in a browser
 - **R1:** the pads take an ordinary 1206 shunt or, better, one with four contacts (marked R010, two contacts at each end), which keeps the solder joints out of the measurement. With four contacts, no solder may join the two pads of one end
 - **First:** print the board at 1:1 and lay the real switches, battery holder and terminal on it
+
+- **Case, optional:** two 3D-printed parts and two screws, see [case/](case/README.md). It covers the coin cell, so that opening it needs a screwdriver
 
 ### 1 % or 0.1 % resistors?
 **1 % is fine for class use**, and it is what the parts list contains: a scope is often 1 to 3 % off itself. **0.1 % is more accurate**, and worth it if you read
