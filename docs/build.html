@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build a Low-Cost Nano Measure</title><meta name="description" content="Board files, parts list and guides for building the board.">
+<meta property="og:title" content="Build a Low-Cost Nano Measure"><meta property="og:description" content="Board files, parts list and guides for building the board."><meta property="og:image" content="https://penpapertech.github.io/low-cost-nano-measure/images/board.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav aria-label="Site"><div class="in"><a href="./">Low-Cost Nano Measure</a><a href="tutorial.html">Tutorial</a><a href="worksheets.html">Worksheets</a><a href="build.html" aria-current=page>Build</a><a href="assembly.html">Assembly</a><a href="checking.html">Checking</a><a href="case.html">Case</a></div></nav>
+<header><div class="in"><h1>Build one</h1><p>Everything needed to order, solder and check a board.</p></div></header>
+<main><div class="in"><p><a class="go" href="files/scope_amp-gerber.zip">Board files (Gerber)</a><a class="go b" href="files/bom.csv">Parts list</a><a class="go b" href="assembly.html">Assembly guide</a><a class="go b" href="checking.html">Checking guide</a></p>
+<p>Everything is 0603 or larger and can be soldered with an iron, though 0603 parts (1.6 x 0.8 mm) are not for a first attempt. For beginners, solder the small parts beforehand
+and leave the switches, terminal, header and battery holder to the students.</p>
+<ul>
+<li><strong>Board:</strong> order <a href="files/scope_amp-gerber.zip">scope_amp-gerber.zip</a>, 2 layers, 1.6 mm</li>
+<li><strong>Parts:</strong> <a href="files/bom.csv">bom.csv</a>, with LCSC order numbers; every part was in stock there in December 2026. C5 stays empty</li>
+<li><strong>1 % or 0.1 % resistors:</strong> your choice, see <a href="#resistors">below</a></li>
+<li><strong>Soldering and checking guides:</strong> <a href="assembly.html">assembly guide</a>, click a part to see where it goes, and <a href="checking.html">checking guide</a>, what to measure on a finished board</li>
+<li><strong>R1:</strong> the pads take an ordinary 1206 shunt or, better, one with four contacts (marked R010, two contacts at each end), which keeps the solder joints out of the measurement. With four contacts, no solder may join the two pads of one end</li>
+<li><strong>First:</strong> print the board at 1:1 and lay the real switches, battery holder and terminal on it</li>
+<li><strong>Case, optional:</strong> two 3D-printed parts and two screws, see the <a href="case.html">case instructions</a>. It covers the coin cell, so that opening it needs a screwdriver</li>
+</ul>
+<h2 id="resistors">1 % or 0.1 % resistors?</h2>
+<p><strong>1 % is fine for class use</strong>, and it is what the parts list contains: a scope is often 1 to 3 % off itself. <strong>0.1 % is more accurate</strong>, and worth it if you read
+with a good multimeter or want several boards to agree with each other. Both fit the same pads.</p>
+<p>Only six resistors set the scale: R2, R3 and R5 to R8. The others can stay 1 %. Estimated scale error that 95 of 100 boards stay below, without the scope's own error:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Resistors</th>
+<th style="text-align:right">mA</th>
+<th style="text-align:right">uA</th>
+<th style="text-align:right">nA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>all 1 %, as in the parts list</td>
+<td style="text-align:right">2.3 %</td>
+<td style="text-align:right">2.3 %</td>
+<td style="text-align:right">2.6 %</td>
+</tr>
+<tr>
+<td>R5 to R8 in 0.1 %</td>
+<td style="text-align:right">1.0 %</td>
+<td style="text-align:right">1.0 %</td>
+<td style="text-align:right">1.6 %</td>
+</tr>
+<tr>
+<td>R2, R3 and R5 to R8 in 0.1 %</td>
+<td style="text-align:right">1.0 %</td>
+<td style="text-align:right">0.2 %</td>
+<td style="text-align:right">1.1 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>What remains in mA is the shunt R1, still a 1 % part here. In nA it is mostly the small leakage of the protection diodes. The zero error stays the same: subtract it as before.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>0.1 %, 0603</th>
+<th>Value</th>
+<th>LCSC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R2</td>
+<td>10 ohm</td>
+<td>C881894</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>10 kohm</td>
+<td>C309083</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>18 kohm</td>
+<td>C309650</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>2 kohm</td>
+<td>C335077</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>180 kohm</td>
+<td>C136958</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>20 kohm</td>
+<td>C335084</td>
+</tr>
+</tbody>
+</table></div>
+<p>Twenty of each cost about $3.30 together, enough for 20 boards (December 2026, without shipping). One hundred of each in 1 % cost about $1.</p>
+<p>Before the cell goes in, measure the resistance between IN+ and IN-: below 0.5 ohm at mA, about 10 ohm at uA, about 10 kohm at nA.</p>
+<p>Other amplifiers with the same pins: OPA2333 has a smaller zero error and about a fifth of the speed; GS8552 is similar to the one used. COS8552SRD is 17 cents cheaper, but its zero may be 20 units off.</p>
+<h2>How it works</h2><p><img src="images/schematic.png" alt="Schematic" /></p>
+<ol>
+<li><strong>Three resistors in a chain</strong>, 10 kohm + 10 ohm + 0.01 ohm. The switch chooses where the current enters, so how many of them it flows through. 1 nA through 10 kohm,
+1 uA through 10 ohm and 1 mA through 0.01 ohm all give the same 10 uV.</li>
+<li><strong>The amplifier always looks at the top of the chain.</strong> Above the point where the current enters nothing flows, so nothing is lost there. The imperfect contact of a cheap switch is never part of the measurement.</li>
+<li><strong>Two stages of x10</strong> make 10 uV into 1 mV. &quot;Zero-drift&quot; amplifiers keep correcting their own error; with an ordinary one it would be larger than the signal.</li>
+<li><strong>Two equal resistors split the battery</strong> into plus and minus around COM, so current can be shown in both directions.</li>
+</ol>
+</div></main>
+<footer><div class="in">Free to use, change and build under the MIT licence. <a href="https://github.com/penpapertech/low-cost-nano-measure">Source files and questions on GitHub</a>. Batteries only, never mains.</div></footer>
+</body></html>

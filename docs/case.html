@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D-printed case</title><meta name="description" content="A two-part printed case that puts the coin cell behind a screwed lid.">
+<meta property="og:title" content="3D-printed case"><meta property="og:description" content="A two-part printed case that puts the coin cell behind a screwed lid."><meta property="og:image" content="https://penpapertech.github.io/low-cost-nano-measure/images/board.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav aria-label="Site"><div class="in"><a href="./">Low-Cost Nano Measure</a><a href="tutorial.html">Tutorial</a><a href="worksheets.html">Worksheets</a><a href="build.html">Build</a><a href="assembly.html">Assembly</a><a href="checking.html">Checking</a><a href="case.html" aria-current=page>Case</a></div></nav>
+<header><div class="in"><h1>Case</h1><p>Two printed parts and two screws. Optional.</p></div></header>
+<main><div class="in"><p><a class="go" href="files/case-base.stl">Base (STL)</a><a class="go b" href="files/case-lid.stl">Lid (STL)</a></p><p>For the board of revision D. About 78 x 34 x 18 mm with the screw ears. Two printed parts, two screws.</p>
+<p><img src="images/case.png" alt="Closed case, rendering" /></p>
+<blockquote>
+<p><strong>Not printed yet.</strong> Checked in the computer against the 3D model of the board and the makers' drawings. Print one and try it before printing a set.</p>
+</blockquote>
+<ul>
+<li><strong>The coin cell is behind a screwed lid.</strong> This makes it harder to get at. It is not a tested child-proof battery compartment.</li>
+<li><strong>The scope pins stand in their own well,</strong> open at the back, so a clip on OUT or COM cannot touch BAT or other parts.</li>
+<li><strong>BAT has its own slot</strong> for the bare probe tip.</li>
+<li><strong>The switch levers sit in a hollow,</strong> below the surface, so they are hard to move by accident.</li>
+</ul>
+<p><img src="images/case_top.png" alt="From above" />
+<img src="images/case_parts.png" alt="Lid lifted, seen from inside" /></p>
+<h2>Print</h2>
+<p>Files: <a href="files/case-base.stl">base.stl</a> and <a href="files/case-lid.stl">lid.stl</a>, already turned the right way: the base stands on its floor, the lid lies on its labelled face.
+PLA or PETG, 0.2 mm layers, 3 walls, no supports. The floor of the hollow is a bridge of 4 mm. About 15 cm3 of plastic if solid.</p>
+<p>Wipe a contrasting paint or wax crayon over the lid to fill the letters.</p>
+<h2>Put together</h2>
+<p>You need two M3 x 10 screws, self-tapping or ordinary, with heads of at most 6 mm.</p>
+<ol>
+<li>Trim any pin that stands out more than 3 mm below the board. The switches must sit flat on the board: there is only 0.4 mm of air above them.</li>
+<li>Solder the screw terminal with its wire openings towards the edge of the board.</li>
+<li>Lay the board into the base and put the cell in, + up.</li>
+<li>Put the lid on over the levers and fit the screws, only finger-tight. The lid's four corner posts hold the board down; no glue.</li>
+</ol>
+<p>To change the cell, take out the two screws.</p>
+<h2>Change it</h2>
+<p><code>uv run case/case.py</code> rebuilds both files. Dimensions are at the top. If the board is loose or tight, change <code>GAP</code>.
+The script also checks for collisions, but only if the board model is there; <code>pcbd 3d</code> makes it. <code>render.py</code> makes the pictures.</p>
+</div></main>
+<footer><div class="in">Free to use, change and build under the MIT licence. <a href="https://github.com/penpapertech/low-cost-nano-measure">Source files and questions on GitHub</a>. Batteries only, never mains.</div></footer>
+</body></html>
